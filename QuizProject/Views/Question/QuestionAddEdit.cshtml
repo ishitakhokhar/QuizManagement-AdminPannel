@@ -1,0 +1,76 @@
+﻿@model QuestionModel
+<div class="pagetitle">
+    <h1>Add Question</h1>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item">Question</li>
+        <li class="breadcrumb-item active">Question Add/Edit</li>
+    </ol>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Add Question</h5>
+        <hr />
+        <!-- Vertical Form -->
+        <form asp-controller="Question" method="post" asp-action="QuestionSave">
+            <input type="hidden" asp-for="QuestionID" />
+            <div class="col-12">
+                <label for="QuestionText" class="form-label" asp-for="QuestionText">Question</label>
+                <input type="text" class="form-control" asp-for="QuestionText" placeholder="Enter Question">
+                <span asp-validation-for="QuestionText" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label for="QuestionLevelID" class="form-label" asp-for="QuestionLevelID">Question Level</label>
+                <select id="questionLevel" class="form-control" asp-for="QuestionLevelID" asp-items="@(new SelectList(ViewBag.QuestionLevelList, "QuestionLevelID", "QuestionLevel"))">
+                    <option value="">Select Level</option>
+                </select>
+                <span asp-validation-for="QuestionLevelID" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label for="OptionA" class="form-label" asp-for="OptionA">OptionA</label>
+                <input type="text" class="form-control" asp-for="OptionA" placeholder="Enter Option A">
+                <span asp-validation-for="OptionA" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label for="OptionB" class="form-label" asp-for="OptionB">OptionB</label>
+                <input type="text" class="form-control" asp-for="OptionB" placeholder="Enter Option B">
+                <span asp-validation-for="OptionB" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label for="OptionC" class="form-label" asp-for="OptionC">OptionC</label>
+                <input type="text" class="form-control" asp-for="OptionC" placeholder="Enter Option C">
+                <span asp-validation-for="OptionC" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label for="OptionD" class="form-label" asp-for="OptionD">OptionD</label>
+                <input type="text" class="form-control" asp-for="OptionD" placeholder="Enter Option D">
+                <span asp-validation-for="OptionD" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label for="CorrectOption" class="form-label" asp-for="CorrectOption">CorrectOption</label>
+                <select id="correctOption" class="form-control" asp-for="CorrectOption">
+                    <option value="">Select Correct Option</option>
+                    <option value="A">Option A</option>
+                    <option value="B">Option B</option>
+                    <option value="C">Option C</option>
+                    <option value="D">Option D</option>
+                </select>
+                <span asp-validation-for="CorrectOption" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label for="QuestionMark" class="form-label" asp-for="QuestionMarks">Marks</label>
+                <input type="text" class="form-control" asp-for="QuestionMarks" placeholder="0">
+                <span asp-validation-for="QuestionMarks" class="text-danger"></span>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="button btn btn-outline-success">Save</button>
+                <a class="button btn btn-outline-danger" asp-controller="Question" asp-action="QuestionList">Cancel</a>
+            </div>
+        </form><!-- Vertical Form -->
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

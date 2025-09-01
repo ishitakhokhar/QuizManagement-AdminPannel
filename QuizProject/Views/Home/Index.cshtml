@@ -1,0 +1,102 @@
+﻿@model QuizProject.Models.DashboardViewModel
+
+<div class="pagetitle">
+    <h1>Dashboard Statistics</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">Admin</li>
+            <li class="breadcrumb-item active">Dashboard</li>
+        </ol>
+    </nav>
+</div><!-- End Page Title -->
+
+<div class="content">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card p-3 text-center" style="background-color:skyblue;">
+                <h5>Total Quizzes</h5>
+                <h3>@Model.TotalQuizzes</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 text-center" style="background-color:#FFE5B4;">
+                <h5>Total Questions</h5>
+                <h3>@Model.TotalQuestions</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 text-center" style="background-color:#E0115F;">
+                <h5>Total Users</h5>
+                <h3>@Model.TotalUsers</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 text-center" style="background-color:#D4A017;">
+                <h5>Total Question Levels</h5>
+                <h3>@Model.TotalQuestionLevels</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title">Total @Model.TotalQuizzes Quizzes</h3>
+                    <hr />
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Quiz ID</th>
+                                <th>Quiz Name</th>
+                                <th>Total Questions</th>
+                                <th>Quiz Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var quiz in Model.RecentQuizzes)
+                            {
+                                <tr>
+                                    <td>@quiz.QuizID</td>
+                                    <td>@quiz.QuizName</td>
+                                    <td>@quiz.TotalQuestions</td>
+                                    <td>@quiz.QuizDate.ToString("yyyy-MM-dd")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title">Total @Model.TotalQuestions Questions</h3>
+                    <hr />
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Question ID</th>
+                                <th>Question</th>
+                                <th>Marks</th>
+                                <th>Correct Option</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var question in Model.RecentQuestions)
+                            {
+                                <tr>
+                                    <td>@question.QuestionID</td>
+                                    <td>@question.QuestionText</td>
+                                    <td>@question.QuestionMarks</td>
+                                    <td>@question.CorrectOption</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

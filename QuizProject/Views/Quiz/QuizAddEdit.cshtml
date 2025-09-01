@@ -1,0 +1,35 @@
+﻿@model QuizModel
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Add Quiz</h5>
+        <hr />
+        <!-- Vertical Form -->
+        <form class="row g-3" asp-controller="Quiz" method="post" asp-action="QuizSave">
+            <input type="hidden" asp-for="QuizID" />
+
+            <div class="col-12">
+                <label class="form-label" asp-for="QuizName"></label>
+                <input type="text" class="form-control" placeholder="Enter Quiz Name" asp-for="QuizName">
+                <span asp-validation-for="QuizName" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label class="form-label" asp-for="QuizDate"></label>
+                <input type="date" class="form-control" asp-for="QuizDate">
+                <span asp-validation-for="QuizDate" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label class="form-label" asp-for="TotalQuestions"></label>
+                <input type="text" class="form-control" placeholder="0" asp-for="TotalQuestions">
+                <span asp-validation-for="TotalQuestions" class="text-danger"></span>
+            </div>
+            <div>
+                <button type="submit" class="button btn btn-outline-success">Save</button>
+                <a class="button btn btn-outline-danger" asp-controller="Quiz" asp-action="QuizList">Cancel</a>
+            </div>
+        </form><!-- Vertical Form -->
+    </div> 
+</div> 
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

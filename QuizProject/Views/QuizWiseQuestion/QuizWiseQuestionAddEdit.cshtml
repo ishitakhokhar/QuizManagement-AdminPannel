@@ -1,0 +1,70 @@
+﻿@model QuizWiseQuestionModel
+
+<main id="main" class="main">
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="pagetitle">
+        <h1>Quiz Wise Question - Add/Edit</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item">Quiz Wise Question</li>
+                <li class="breadcrumb-item active">Add/Edit</li>
+            </ol>
+        </nav>
+    </div>
+
+    <section class="section">
+        <div class="row" style="display: flex; justify-content: center;">
+            <div class="col-lg-10">
+                <div class="card" style="border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); padding: 30px;">
+                    <div class="card-body">
+                        <h5 style="font-size: 20px; font-weight: 600; margin-bottom: 20px;">Fill Details</h5>
+
+                        <form method="post" asp-action="QuizWiseQuestionAddEdit" asp-controller="QuizWiseQuestion">
+                            <input type="hidden" asp-for="QuizWiseQuestionID" />
+
+                            <!-- Quiz Dropdown -->
+                            <div style="margin-bottom: 16px;">
+                                <label style="font-weight: 600;">Quiz <span style="color:red;">*</span></label>
+                                <select asp-for="QuizID"
+                                        asp-items="@(new SelectList(ViewBag.QuizList, "QuizID", "QuizName"))"
+                                        style="width: 100%; padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; margin-top: 5px;">
+                                    <option value="">-- Select Quiz --</option>
+                                </select>
+                                <span asp-validation-for="QuizID" style="color:red;"></span>
+                            </div>
+
+                            <!-- Question Dropdown -->
+                            <div style="margin-bottom: 16px;">
+                                <label style="font-weight: 600;">Question <span style="color:red;">*</span></label>
+                                <select asp-for="QuestionID"
+                                        asp-items="@(new SelectList(ViewBag.QuestionList, "QuestionID", "QuestionText"))"
+                                        style="width: 100%; padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; margin-top: 5px;">
+                                    <option value="">-- Select Question --</option>
+                                </select>
+                                <span asp-validation-for="QuestionID" style="color:red;"></span>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div style="display: flex; justify-content: space-between; padding-top: 20px;">
+                                <button type="submit" class="button btn btn-outline-success">Save</button>
+
+                                <a class="button btn btn-outline-warning me-2" asp-controller="QuizWiseQuestion" asp-action="QuizWiseQuestionList">
+                                    <i class="bi bi"></i> Back
+                                </a>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
